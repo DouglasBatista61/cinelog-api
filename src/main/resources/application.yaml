@@ -1,3 +1,15 @@
 spring:
   application:
     name: cinelog-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/cinelog}
+    username: ${SPRING_DATASOURCE_USERNAME:cinelog}
+    password: ${SPRING_DATASOURCE_PASSWORD:cinelog}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
