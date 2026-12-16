@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Getter
 @Setter
@@ -21,15 +23,30 @@ public class TituloSalvo {
     private String titulo;
     private String tipo;
     private Integer ano;
+    private Integer notaPessoal;
+    private String comentario;
+    private LocalDateTime criadoEm;
+    private LocalDateTime assistidoEm;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private Status status;
 
-    public TituloSalvo(Long tmdbId, String titulo, String tipo, Integer ano, Status status) {
+    @PrePersist
+    public void aoCriar(){
+        this.criadoEm = LocalDateTime.now();
+    }
+
+
+    public TituloSalvo(Long tmdbId, String titulo, String tipo, Integer ano, Integer notaPessoal, String comentario,
+                       LocalDateTime criadoEm, LocalDateTime assistidoEm, Status status) {
         this.tmdbId = tmdbId;
         this.titulo = titulo;
         this.tipo = tipo;
         this.ano = ano;
+        this.notaPessoal = notaPessoal;
+        this.comentario = comentario;
+        this.criadoEm = criadoEm;
+        this.assistidoEm = assistidoEm;
         this.status = status;
     }
 }
