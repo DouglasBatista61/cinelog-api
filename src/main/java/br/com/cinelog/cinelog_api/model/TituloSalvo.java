@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 @Entity
 @Getter
@@ -25,6 +26,8 @@ public class TituloSalvo {
     private Integer ano;
     private Integer notaPessoal;
     private String comentario;
+
+    @Column(updatable = false)
     private LocalDateTime criadoEm;
     private LocalDateTime assistidoEm;
 
@@ -32,8 +35,8 @@ public class TituloSalvo {
     private Status status;
 
     @PrePersist
-    public void aoCriar(){
-        this.criadoEm = LocalDateTime.now();
+    private void aoCriar() {
+        this.criadoEm = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
     }
 
 
