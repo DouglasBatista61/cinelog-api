@@ -3,11 +3,14 @@ package br.com.cinelog.cinelog_api.dto;
 import br.com.cinelog.cinelog_api.model.Status;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -22,4 +25,7 @@ public class AtualizarTituloDTO {
     @Size(max = 200, message = "Comentário com máximo de 200 caracteres")
     private String comentario;
     private Status status;
+
+    @PastOrPresent(message = "A data não pode ser futura")
+    private LocalDateTime assistidoEm;
 }

@@ -3,6 +3,7 @@ package br.com.cinelog.cinelog_api.service;
 import br.com.cinelog.cinelog_api.dto.AtualizarTituloDTO;
 import br.com.cinelog.cinelog_api.dto.TituloSalvoDTO;
 import br.com.cinelog.cinelog_api.exception.TituloNaoEncontradoException;
+import br.com.cinelog.cinelog_api.model.Status;
 import br.com.cinelog.cinelog_api.model.TituloSalvo;
 import br.com.cinelog.cinelog_api.repository.CinelogRepository;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,9 @@ public class CinelogService {
 
     public TituloSalvoDTO adicionarTitulo(TituloSalvoDTO tituloSalvoDTO) {
         TituloSalvo tituloSalvo = toEntity(tituloSalvoDTO);
+        if(tituloSalvo.getAssistidoEm() != null){
+            tituloSalvo.setStatus(Status.ASSISTIDO);
+        }
         return toDto(cinelogRepository.save(tituloSalvo));
     }
 
@@ -48,12 +52,17 @@ public class CinelogService {
         if (atualizarTituloDTO.getStatus() != null) {
             tituloSalvo.setStatus(atualizarTituloDTO.getStatus());
         }
+        if (atualizarTituloDTO.getAssistidoEm() != null) {
+            tituloSalvo.setAssistidoEm(atualizarTituloDTO.getAssistidoEm());
+            tituloSalvo.setStatus(Status.ASSISTIDO);
+        }
         if (atualizarTituloDTO.getNotaPessoal() != null) {
             tituloSalvo.setNotaPessoal(atualizarTituloDTO.getNotaPessoal());
         }
         if (atualizarTituloDTO.getComentario() != null) {
             tituloSalvo.setComentario(atualizarTituloDTO.getComentario());
         }
+
         return toDto(cinelogRepository.save(tituloSalvo));
     }
 

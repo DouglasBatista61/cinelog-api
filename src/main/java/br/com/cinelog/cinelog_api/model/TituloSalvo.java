@@ -37,8 +37,26 @@ public class TituloSalvo {
     @PrePersist
     private void aoCriar() {
         this.criadoEm = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
+        if (this.status == null) {
+            this.status = Status.NA_LISTA;
+        }
+        aplicarRegrasDeStatus();
     }
 
+    @PreUpdate
+    private void aoAtualizar() {
+        aplicarRegrasDeStatus();
+    }
+
+    private void aplicarRegrasDeStatus() {
+        if (this.status == Status.ASSISTIDO) {
+            if (this.assistidoEm == null) {
+                this.assistidoEm = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
+            }
+        } else {
+            this.assistidoEm = null;
+        }
+    }
 
     public TituloSalvo(Long tmdbId, String titulo, String tipo, Integer ano, Integer notaPessoal, String comentario,
                        LocalDateTime criadoEm, LocalDateTime assistidoEm, Status status) {
