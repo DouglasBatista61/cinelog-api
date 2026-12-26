@@ -5,49 +5,46 @@ import br.com.cinelog.cinelog_api.dto.TituloSalvoDTO;
 import br.com.cinelog.cinelog_api.exception.TituloNaoEncontradoException;
 import br.com.cinelog.cinelog_api.model.Status;
 import br.com.cinelog.cinelog_api.model.TituloSalvo;
-import br.com.cinelog.cinelog_api.repository.CinelogRepository;
+import br.com.cinelog.cinelog_api.repository.TituloRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class CinelogService {
+public class TituloService {
 
-    private final CinelogRepository cinelogRepository;
+    private final TituloRepository tituloRepository;
 
-    public CinelogService(CinelogRepository cinelogRepository) {
-        this.cinelogRepository = cinelogRepository;
+    public TituloService(TituloRepository tituloRepository) {
+        this.tituloRepository = tituloRepository;
     }
 
     public TituloSalvoDTO adicionarTitulo(TituloSalvoDTO tituloSalvoDTO) {
         TituloSalvo tituloSalvo = toEntity(tituloSalvoDTO);
-        if(tituloSalvo.getAssistidoEm() != null){
+        if (tituloSalvo.getAssistidoEm() != null) {
             tituloSalvo.setStatus(Status.ASSISTIDO);
         }
-        return toDto(cinelogRepository.save(tituloSalvo));
+        return toDto(tituloRepository.save(tituloSalvo));
     }
 
     public List<TituloSalvoDTO> buscarTitulos(String titulo) {
-        List<TituloSalvo> tituloSalvos;
-        if (titulo == null) {
-            tituloSalvos = cinelogRepository.findAll();
+        List<TituloSalvo> titulosSalvos;
+        if (titulo == null || titulo.isBlank()) {
+            titulosSalvos = tituloRepository.findAll();
         } else {
-            tituloSalvos = cinelogRepository.findByTituloContainingIgnoreCase(titulo);
+            titulosSalvos = tituloRepository.findByTituloContainingIgnoreCase(titulo);
         }
-        return tituloSalvos.stream()
-                .map(titulos -> toDto(titulos))
+        return titulosSalvos.stream()
+                .map(this::toDto)
                 .toList();
     }
 
     public TituloSalvoDTO buscarPorId(Long id) {
-        TituloSalvo tituloSalvo = cinelogRepository.findById(id)
-                .orElseThrow(() -> new TituloNaoEncontradoException(id));
-        return toDto(tituloSalvo);
+        return toDto(buscarEntidadePorId(id));
     }
 
     public TituloSalvoDTO atualizarTitulo(Long id, AtualizarTituloDTO atualizarTituloDTO) {
-        TituloSalvo tituloSalvo = cinelogRepository.findById(id)
-                .orElseThrow(() -> new TituloNaoEncontradoException(id));
+        TituloSalvo tituloSalvo = buscarEntidadePorId(id);
 
         if (atualizarTituloDTO.getStatus() != null) {
             tituloSalvo.setStatus(atualizarTituloDTO.getStatus());
@@ -63,14 +60,17 @@ public class CinelogService {
             tituloSalvo.setComentario(atualizarTituloDTO.getComentario());
         }
 
-        return toDto(cinelogRepository.save(tituloSalvo));
+        return toDto(tituloRepository.save(tituloSalvo));
     }
 
     public void deletarTitulo(Long id) {
-        if (!cinelogRepository.existsById(id)) {
-            throw new TituloNaoEncontradoException(id);
-        }
-        cinelogRepository.deleteById(id);
+        TituloSalvo tituloSalvo = buscarEntidadePorId(id);
+        tituloRepository.delete(tituloSalvo);
+    }
+
+    private TituloSalvo buscarEntidadePorId(Long id) {
+        return tituloRepository.findById(id)
+                .orElseThrow(() -> new TituloNaoEncontradoException(id));
     }
 
     private TituloSalvoDTO toDto(TituloSalvo tituloSalvo) {
@@ -83,6 +83,6 @@ public class CinelogService {
     private TituloSalvo toEntity(TituloSalvoDTO tituloSalvoDTO) {
         return new TituloSalvo(tituloSalvoDTO.getTmdbId(), tituloSalvoDTO.getTitulo(), tituloSalvoDTO.getTipo(),
                 tituloSalvoDTO.getAno(), tituloSalvoDTO.getNotaPessoal(), tituloSalvoDTO.getComentario(),
-                tituloSalvoDTO.getCriadoEm(), tituloSalvoDTO.getAssistidoEm(), tituloSalvoDTO.getStatus());
+                tituloSalvoDTO.getAssistidoEm(), tituloSalvoDTO.getStatus());
     }
 }
