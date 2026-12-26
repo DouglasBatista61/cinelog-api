@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface CinelogRepository extends JpaRepository<TituloSalvo, Long> {
+public interface TituloRepository extends JpaRepository<TituloSalvo, Long> {
 
     List<TituloSalvo> findByTituloContainingIgnoreCase(String titulo);
 }

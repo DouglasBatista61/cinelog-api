@@ -1,7 +1,6 @@
 package br.com.cinelog.cinelog_api.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,7 +11,6 @@ import java.time.temporal.ChronoUnit;
 @Entity
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class TituloSalvo {
 
@@ -59,14 +57,13 @@ public class TituloSalvo {
     }
 
     public TituloSalvo(Long tmdbId, String titulo, String tipo, Integer ano, Integer notaPessoal, String comentario,
-                       LocalDateTime criadoEm, LocalDateTime assistidoEm, Status status) {
+                       LocalDateTime assistidoEm, Status status) {
         this.tmdbId = tmdbId;
         this.titulo = titulo;
         this.tipo = tipo;
         this.ano = ano;
         this.notaPessoal = notaPessoal;
         this.comentario = comentario;
-        this.criadoEm = criadoEm;
         this.assistidoEm = assistidoEm;
         this.status = status;
     }
